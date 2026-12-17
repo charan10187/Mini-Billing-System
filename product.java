@@ -12,20 +12,20 @@ public class Product {
         this.stock=stock;
     }
 
-    int getId(){
+    public int getId(){
         return id;
     }
-    String getName(){
+    public String getName(){
         return name;
     }
-    int getStock(){
+    public int getStock(){
         return stock;
     }
-    double getPrice(){
+    public double getPrice(){
         return price;
     }
-    public void dispaly(){
-        System.out.println(id+" "+name+" RS :"+price+" "+stock);
+    public void display(){
+        System.out.println(id+"  "+name+"  RS "+price+"  Stock: "+stock);
     }
     
 }

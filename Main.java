@@ -1,14 +1,17 @@
-public class Main{
-    public static void main(String[] args){
-        
-        Product p = new Product(1,"MILK",38.0,4);
+public class Main {
+    public static void main(String[] args) {
 
-        System.out.println(p.getId());
-        System.out.println(p.getName());
-        System.out.println(p.getStock());
-        System.out.println(p.getPrice());
-        p.dispaly();
+        Product[] catalog = new Product[5];
 
- 
+        catalog[0] = new Product(1, "product 1", 10.00, 5);
+        catalog[1] = new Product(2, "product 2", 20.00, 4);
+        catalog[2] = new Product(3, "product 3", 30.00, 3);
+        catalog[3] = new Product(4, "product 4", 40.00, 2);
+        catalog[4] = new Product(5, "product 5", 50.00, 1);
+
+        for (int i = 0; i < catalog.length; i++) {
+            catalog[i].display();
         }
+
     }
+}
