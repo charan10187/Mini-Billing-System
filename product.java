@@ -1,7 +1,12 @@
 package Mini_Billing_System;
 
-public class product {
-    public static void main(String[] args){
+
+class product {
+   
+    product( int id, String name, double price, int stock){
 
     }
+
+    
 }
+
