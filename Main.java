@@ -48,19 +48,28 @@ public class Main {
                             f1 = i;
                         }
                     }
-                    if (catalog[f1].getId() == pi) {
+                    if (f1== -1) {
+
+                        System.out.println("Invalid product");
+                    } 
+                    else {
                         System.out.println("Enter the quantity");
                         int quantity = sc.nextInt();
 
-                        if (catalog[f1].getStock() > quantity && quantity > 0) {
+                        if (catalog[f1].getStock() >= quantity && quantity > 0) {
 
-                            System.out.println("loading bro");
-                        } else {
+                            catalog[f1].reduceStock(quantity);
+
+                            System.out.println(">> Added "+quantity+" X "+catalog[f1].getName());
+                        } 
+                        else if (quantity < 1 ) {
+                            System.out.println("Entered Quantity is wrong");
+                        }
+                        else{
                             System.out.println("Out of stock");
                         }
                     }
-
-                    System.out.println(">> Coming soon");
+                    
                     System.out.println();
                     break;
 

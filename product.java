@@ -27,6 +27,9 @@ public class Product {
     public void display(){
         System.out.println(id+"  "+name+"  Rs "+price+"  Stock: "+stock);
     }
+    public void reduceStock(int quantity){
+        stock=stock-quantity;
+    }
     
 }
 
