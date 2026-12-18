@@ -27,21 +27,43 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    for (int i=0;i<catalog.length;i++){
+                    for (int i = 0; i < catalog.length; i++) {
                         catalog[i].display();
                     }
 
                     System.out.println();
                     break;
 
-                case 2: // >>>  Stage 4 started  
+                case 2: // >>> Stage 4 started
+                    for (int i = 0; i < catalog.length; i++) {
+                        catalog[i].display();
+                    }
 
+                    System.out.println("Enter the Item ID : ");
+                    int pi = sc.nextInt();
+                    int f1 = -1;
+                    for (int i = 0; i < catalog.length; i++) {
 
+                        if (catalog[i].getId() == pi) {
+                            f1 = i;
+                        }
+                    }
+                    if (catalog[f1].getId() == pi) {
+                        System.out.println("Enter the quantity");
+                        int quantity = sc.nextInt();
 
+                        if (catalog[f1].getStock() > quantity && quantity > 0) {
+
+                            System.out.println("loading bro");
+                        } else {
+                            System.out.println("Out of stock");
+                        }
+                    }
 
                     System.out.println(">> Coming soon");
                     System.out.println();
                     break;
+
                 case 3:
                     System.out.println(">> Coming soon");
                     System.out.println();
