@@ -11,9 +11,17 @@ public class Main {
         catalog[3] = new Product(4, "product 4", 40.00, 2);
         catalog[4] = new Product(5, "product 5", 50.00, 1);
 
+
+        String[] carItems = new String[10];
+        int[] cartQuantity = new int[10];
+        double[] cartPrices = new double[10];
+        int cartCount = 0;
+
         int choice = 0;
         String[] menu = { "===== MINI BILLING SYSTEM =====", "1. View products ", "2. Add item to bill",
                 "3. View bill", "4. Checkout", "5. Exit", "Enter choice:" };
+
+        
         Scanner sc = new Scanner(System.in);
 
         while (choice != 5) {
@@ -27,14 +35,18 @@ public class Main {
 
             switch (choice) {
                 case 1:
+                    {
                     for (int i = 0; i < catalog.length; i++) {
                         catalog[i].display();
                     }
 
                     System.out.println();
                     break;
+                }
 
-                case 2: // >>> Stage 4 started
+                case 2:
+                    {
+                    // >>> Stage 4 started
                     for (int i = 0; i < catalog.length; i++) {
                         catalog[i].display();
                     }
@@ -57,10 +69,22 @@ public class Main {
                         int quantity = sc.nextInt();
 
                         if (catalog[f1].getStock() >= quantity && quantity > 0) {
-
+                            
                             catalog[f1].reduceStock(quantity);
-
+                            
+                            carItems[cartCount] = catalog[f1].getName();
+                            cartQuantity[cartCount] = quantity;
+                            cartPrices[cartCount] = catalog[f1].getPrice();
+                            cartCount++;
                             System.out.println(">> Added "+quantity+" X "+catalog[f1].getName());
+                            
+                            if(cartCount==carItems.length){
+                                System.out.println("Cart is Full");
+                            }
+                            else{
+
+                            }
+
                         } 
                         else if (quantity < 1 ) {
                             System.out.println("Entered Quantity is wrong");
@@ -69,20 +93,26 @@ public class Main {
                             System.out.println("Out of stock");
                         }
                     }
+
+                    System.out.println();
+                    break;
+                }
+                case 3:{
+                    
+                    System.out.println(">>> TOTAL BILL ");
+                    for(int i=0;i<cartCount-1;i++){
+
+                    }
                     
                     System.out.println();
                     break;
-
-                case 3:
-                    System.out.println(">> Coming soon");
-                    System.out.println();
-                    break;
+                }
                 case 4:
                     System.out.println(">> Coming soon");
                     System.out.println();
                     break;
                 case 5:
-                    System.out.println(">> goodbye");
+                    System.out.println(">> Visit Again ");
                     System.out.println();
                     break;
                 default:
