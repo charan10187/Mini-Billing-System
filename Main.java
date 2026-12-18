@@ -34,7 +34,11 @@ public class Main {
                     System.out.println();
                     break;
 
-                case 2:
+                case 2: // >>>  Stage 4 started  
+
+
+
+
                     System.out.println(">> Coming soon");
                     System.out.println();
                     break;
