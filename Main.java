@@ -11,7 +11,6 @@ public class Main {
         catalog[3] = new Product(4, "product 4", 40.00, 2);
         catalog[4] = new Product(5, "product 5", 50.00, 1);
 
-
         String[] cartItems = new String[10];
         int[] cartQuantity = new int[10];
         double[] cartPrices = new double[10];
@@ -21,7 +20,6 @@ public class Main {
         String[] menu = { "===== MINI BILLING SYSTEM =====", "1. View products ", "2. Add item to bill",
                 "3. View bill", "4. Checkout", "5. Exit", "Enter choice:" };
 
-        
         Scanner sc = new Scanner(System.in);
 
         while (choice != 5) {
@@ -34,9 +32,8 @@ public class Main {
             System.out.println();
 
             switch (choice) {
-                case 1:
-                    {
-                    
+                case 1: {
+
                     for (int i = 0; i < catalog.length; i++) {
                         catalog[i].display();
                     }
@@ -45,8 +42,7 @@ public class Main {
                     break;
                 }
 
-                case 2:
-                    {
+                case 2: {
                     // >>> Stage 4 started
                     System.out.println("S.No  Items  Price  Inventory");
                     for (int i = 0; i < catalog.length; i++) {
@@ -62,36 +58,34 @@ public class Main {
                             f1 = i;
                         }
                     }
-                    if (f1== -1) {
+                    if (f1 == -1) {
 
                         System.out.println("Invalid product");
-                    } 
-                    else {
+                    } else {
+                        int basket=0;
                         System.out.println("Enter the quantity");
                         int quantity = sc.nextInt();
-
+                        basket+=quantity;
                         if (catalog[f1].getStock() >= quantity && quantity > 0) {
-                            
+
                             catalog[f1].reduceStock(quantity);
-                            
+
                             cartItems[cartCount] = catalog[f1].getName();
                             cartQuantity[cartCount] = quantity;
                             cartPrices[cartCount] = catalog[f1].getPrice();
                             cartCount++;
-                            System.out.println(">> Added "+quantity+" X "+catalog[f1].getName());
                             
-                            if(cartCount==cartItems.length){
+                            if (basket<=10) {
+                                System.out.println(">> Added " + quantity + " X " + catalog[f1].getName());
+                                System.out.println("Items added : "+basket+"/10");
+                            } else {
+                                
                                 System.out.println("Cart is Full");
                             }
-                            else{
 
-                            }
-
-                        } 
-                        else if (quantity < 1 ) {
+                        } else if (quantity < 1) {
                             System.out.println("Entered Quantity is wrong");
-                        }
-                        else{
+                        } else {
                             System.out.println("Out of stock");
                         }
                     }
@@ -99,18 +93,24 @@ public class Main {
                     System.out.println();
                     break;
                 }
-                case 3:{
-               
+                case 3: {
+
                     System.out.println(">>> TOTAL BILL ");
                     double cost = 0;
-                                        
-                    for(int i=0;i<cartCount;i++){
-                        System.out.println(cartItems[i]+" "+cartQuantity[i]+" "+cartPrices[i]);
+                    if (cartCount > 0) {
 
-                        cost += cartPrices[i] * cartQuantity[i];
+                        for (int i = 0; i < cartCount; i++) {
+                            System.out.println(cartItems[i] + " Rs " + cartPrices[i] + " X " +
+                                    cartQuantity[i] + " = Rs " + cartQuantity[i] * cartPrices[i]);
+
+                            cost += cartPrices[i] * cartQuantity[i];
+                        }
+                        System.out.println();
+                        System.out.println("         Total Bill is : " + cost);
+                        System.out.println();
+                    } else {
+                        System.out.println("No Iteam has added to cart add something to cart");
                     }
-                    System.out.println();
-                    System.out.println("Total Bill is : "+cost);
                     break;
                 }
                 case 4:
