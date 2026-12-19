@@ -36,6 +36,7 @@ public class Main {
             switch (choice) {
                 case 1:
                     {
+                    
                     for (int i = 0; i < catalog.length; i++) {
                         catalog[i].display();
                     }
@@ -47,6 +48,7 @@ public class Main {
                 case 2:
                     {
                     // >>> Stage 4 started
+                    System.out.println("S.No  Items  Price  Inventory");
                     for (int i = 0; i < catalog.length; i++) {
                         catalog[i].display();
                     }
@@ -77,7 +79,6 @@ public class Main {
                             cartPrices[cartCount] = catalog[f1].getPrice();
                             cartCount++;
                             System.out.println(">> Added "+quantity+" X "+catalog[f1].getName());
-                            System.out.println(cartCount);
                             
                             if(cartCount==cartItems.length){
                                 System.out.println("Cart is Full");
@@ -102,12 +103,13 @@ public class Main {
                
                     System.out.println(">>> TOTAL BILL ");
                     double cost = 0;
+                                        
                     for(int i=0;i<cartCount;i++){
                         System.out.println(cartItems[i]+" "+cartQuantity[i]+" "+cartPrices[i]);
 
                         cost += cartPrices[i] * cartQuantity[i];
                     }
-                  
+                    System.out.println();
                     System.out.println("Total Bill is : "+cost);
                     break;
                 }
