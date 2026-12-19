@@ -12,7 +12,7 @@ public class Main {
         catalog[4] = new Product(5, "product 5", 50.00, 1);
 
 
-        String[] carItems = new String[10];
+        String[] cartItems = new String[10];
         int[] cartQuantity = new int[10];
         double[] cartPrices = new double[10];
         int cartCount = 0;
@@ -72,13 +72,14 @@ public class Main {
                             
                             catalog[f1].reduceStock(quantity);
                             
-                            carItems[cartCount] = catalog[f1].getName();
+                            cartItems[cartCount] = catalog[f1].getName();
                             cartQuantity[cartCount] = quantity;
                             cartPrices[cartCount] = catalog[f1].getPrice();
                             cartCount++;
                             System.out.println(">> Added "+quantity+" X "+catalog[f1].getName());
+                            System.out.println(cartCount);
                             
-                            if(cartCount==carItems.length){
+                            if(cartCount==cartItems.length){
                                 System.out.println("Cart is Full");
                             }
                             else{
@@ -98,13 +99,16 @@ public class Main {
                     break;
                 }
                 case 3:{
-                    
+               
                     System.out.println(">>> TOTAL BILL ");
-                    for(int i=0;i<cartCount-1;i++){
+                    double cost = 0;
+                    for(int i=0;i<cartCount;i++){
+                        System.out.println(cartItems[i]+" "+cartQuantity[i]+" "+cartPrices[i]);
 
+                        cost += cartPrices[i] * cartQuantity[i];
                     }
-                    
-                    System.out.println();
+                  
+                    System.out.println("Total Bill is : "+cost);
                     break;
                 }
                 case 4:
