@@ -107,6 +107,7 @@ public class Main {
                         }
                         System.out.println();
                         System.out.println("         Total Bill is : " + cost);
+                        System.out.println("Billing is Successful");
                         System.out.println();
                     } else {
                         System.out.println("No Iteam has added to cart add something to cart");
@@ -114,7 +115,8 @@ public class Main {
                     break;
                 }
                 case 4:
-                    System.out.println(">> Coming soon");
+                    cartCount=0;
+                    System.out.println("Have you forgot Anything want to add something");
                     System.out.println();
                     break;
                 case 5:
