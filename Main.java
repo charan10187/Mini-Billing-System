@@ -89,7 +89,7 @@ public class Main {
                                 if(basket==10){
                                     System.out.println("Cart is Full");
                                 }
-                                
+
                                 basket-=quantity;
                                 System.out.println("only "+(basket-10)+" more unit allowed ("+basket+"/10 in Cart)");
                             }
@@ -131,11 +131,10 @@ public class Main {
                     }
                     break;
                 }
-                case 4:
+                case 4:{
                     if(cartCount<=0){
                         System.out.println("Nothing to Check");                        
-                    }
-                    else{
+                    } else{
                         System.out.println("         Total Bill is : " + cost);
                         System.out.println("Thank You");
                         cartCount=0;
@@ -144,6 +143,7 @@ public class Main {
                     }
                     System.out.println();
                     break;
+                }
                 case 5:
                     System.out.println(">> Visit Again ");
                     System.out.println();
