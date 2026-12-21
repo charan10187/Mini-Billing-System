@@ -68,7 +68,7 @@ public class Main {
                         
                         if (catalog[f1].getStock() >= quantity && quantity > 0) {
                             basket += quantity;
-                            if (basket<10) {
+                            if (basket<=10) {
                                 cartItems[cartCount] = catalog[f1].getName();
                                 cartQuantity[cartCount] = quantity;
                                 cartPrices[cartCount] = catalog[f1].getPrice();
@@ -77,7 +77,7 @@ public class Main {
                                 catalog[f1].reduceStock(quantity);
                                 System.out.println(">> Added " + quantity + " X " + catalog[f1].getName());
                                 System.out.println("Items added : " + basket + "/" + cartItems.length);
-                            }else if (basket==10){
+                            }else if (basket>10){
                                 System.out.println("Cart is Full");
                             } 
                             else{
@@ -113,8 +113,10 @@ public class Main {
                         }
                         System.out.println();
                         System.out.println("         Total Bill is : " + cost);
-                        System.out.println("Have you forgot Anything want to add something");
-                        System.out.println();
+                        if (basket==10) {
+                            System.out.println("Have you forgot Anything want to add something");
+                            System.out.println();
+                        }
                     } else {
                         System.out.println("No Iteam has added to cart add something to cart");
                     }
