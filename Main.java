@@ -78,20 +78,15 @@ public class Main {
                                 System.out.println(">> Added " + quantity + " X " + catalog[f1].getName());
                                 System.out.println("Items added : " + basket + "/" + cartItems.length);
                                 // System.out.println("if"+basket);
-                            }else if (basket==10){
-                                // System.out.println("elif"+basket);                                
-                                catalog[f1].reduceStock(quantity);
-                                System.out.println(">> Added " + quantity + " X " + catalog[f1].getName());
-                                System.out.println("Cart is Full");
-                            } 
+                            }
                             else{
                                 // System.out.println("else"+basket);
                                 if(basket==10){
-                                    System.out.println("Cart is Full");
-                                }
-
-                                basket-=quantity;
+                                    System.out.println("else : Cart is Full");
+                                }else{
                                 System.out.println("only "+(basket-10)+" more unit allowed ("+basket+"/10 in Cart)");
+                                }
+                                basket-=quantity;
                             }
 
                         } else if (quantity < 1) {
