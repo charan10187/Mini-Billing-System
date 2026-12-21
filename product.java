@@ -25,11 +25,12 @@ public class Product {
         return price;
     }
     public void display(){
-        System.out.println(id+"  "+name+"  Rs "+price+"  Stock: "+stock);
+        System.out.println(id+"   "+name+"   Rs "+price+"   Stock: "+stock);
     }
     public void reduceStock(int quantity){
         stock=stock-quantity;
+
     }
-    
+        
 }
 
