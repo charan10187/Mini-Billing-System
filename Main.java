@@ -113,7 +113,8 @@ public class Main {
                         }
                         System.out.println();
                         System.out.println("         Total Bill is : " + cost);
-                        if (basket<10) {
+                        if (basket<
+                            10) {
                             System.out.println("Have you forgot Anything want to add something");
                             System.out.println();
                         }
