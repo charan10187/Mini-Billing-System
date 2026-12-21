@@ -68,7 +68,7 @@ public class Main {
                         
                         if (catalog[f1].getStock() >= quantity && quantity > 0) {
                             basket += quantity;
-                            if (basket<=10) {
+                            if (basket<10) {
                                 cartItems[cartCount] = catalog[f1].getName();
                                 cartQuantity[cartCount] = quantity;
                                 cartPrices[cartCount] = catalog[f1].getPrice();
@@ -77,13 +77,21 @@ public class Main {
                                 catalog[f1].reduceStock(quantity);
                                 System.out.println(">> Added " + quantity + " X " + catalog[f1].getName());
                                 System.out.println("Items added : " + basket + "/" + cartItems.length);
-                            }else if (basket>10){
+                                // System.out.println("if"+basket);
+                            }else if (basket==10){
+                                // System.out.println("elif"+basket);                                
+                                catalog[f1].reduceStock(quantity);
+                                System.out.println(">> Added " + quantity + " X " + catalog[f1].getName());
                                 System.out.println("Cart is Full");
                             } 
                             else{
+                                // System.out.println("else"+basket);
+                                if(basket==10){
+                                    System.out.println("Cart is Full");
+                                }
+                                
                                 basket-=quantity;
-                                System.out.println("only "+(10-basket)+" more unit allowed ("+basket+"/10 in Cart)");
-
+                                System.out.println("only "+(basket-10)+" more unit allowed ("+basket+"/10 in Cart)");
                             }
 
                         } else if (quantity < 1) {
